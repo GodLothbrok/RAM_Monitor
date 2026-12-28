@@ -104,7 +104,7 @@ class RamNotificationService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Pemantau RAM",
+                "Cebong RAM",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
                 description = "Menampilkan sisa dan total RAM di bilah notifikasi"
