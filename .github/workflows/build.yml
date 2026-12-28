@@ -1,4 +1,4 @@
-name: Build RAM Monitor APK
+name: Build Cebong RAM APK
 
 on:
   push:
@@ -22,32 +22,14 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Generate Gradle Wrapper & Build Release APK
+      - name: Build Debug APK
         run: |
           gradle wrapper --gradle-version 8.5
           chmod +x gradlew
-          ./gradlew assembleRelease
-
-      - name: Sign APK if SIGNING_KEY is configured
-        if: ${{ secrets.SIGNING_KEY != '' }}
-        env:
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          echo "$SIGNING_KEY" | base64 -d > keystore.jks
-          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
-          $BUILD_TOOLS/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-aligned.apk
-          $BUILD_TOOLS/apksigner sign --ks keystore.jks             --ks-key-alias "$KEY_ALIAS"             --ks-pass pass:"$KEY_STORE_PASSWORD"             --key-pass pass:"$KEY_PASSWORD"             --out app/build/outputs/apk/release/RamMonitor-signed.apk             app-aligned.apk
-          rm -f keystore.jks app-aligned.apk
-
-      - name: Build Debug APK fallback
-        if: ${{ secrets.SIGNING_KEY == '' }}
-        run: ./gradlew assembleDebug
+          ./gradlew assembleDebug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: RamMonitor-APK
-          path: app/build/outputs/apk/**/*.apk
+          name: CebongRAM-Debug-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
