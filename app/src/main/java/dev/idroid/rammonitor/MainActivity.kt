@@ -33,7 +33,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val infoText = TextView(this).apply {
-            text = "RAM Monitor — Galaxy Note20 Ultra\nMenampilkan sisa & total RAM di Notification Bar."
+            text = "Cebong RAM — \nMenampilkan sisa & total RAM di Notification Bar."
             setTextColor(Color.parseColor("#B5EAD7"))
             textSize = 16f
             gravity = Gravity.CENTER
